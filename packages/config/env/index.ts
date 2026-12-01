@@ -18,7 +18,8 @@ const ports = {
   'apps-admin': 3003,
   'apps-api': 4000,
   'handlers-bops': 4001,
-  'playground-react-app': 3001
+  'playground-react-app': 3001,
+  'packages-schema-validator': 3002
 }
 
 // Admin environment variables
@@ -81,3 +82,12 @@ export const ENV_HANDLER_API = {
 // export const API_URL = process.env.API_URL ?? 'http://localhost:3000'
 // export const DATABASE_URL = process.env.DATABASE_URL ?? ''
 // export const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? ''
+
+// packages/schema-validator - @dpr/schema-validator
+
+export const ENV_SCHEMA_VALIDATOR = {
+  ENVIRONMENT,
+  DEBUG,
+  PORT: PORT(ports['packages-schema-validator']),
+  HOSTNAME
+}
