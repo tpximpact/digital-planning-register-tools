@@ -1,0 +1,3789 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Digital planning data schema",
+    "description": "This is the API documentation for the ODP schema",
+    "version": "@next"
+  },
+  "externalDocs": {
+    "description": "Digital planning data schema",
+    "url": "https://github.com/theopensystemslab/digital-planning-data-schemas"
+  },
+  "tags": [
+    {
+      "name": "Internal",
+      "description": "Internal endpoints, for DPR use",
+      "externalDocs": {
+        "description": "Find more info here",
+        "url": "https://planningregister.org"
+      }
+    },
+    {
+      "name": "Public",
+      "description": "Endpoints that do not require authentication and return non-sensitive data"
+    },
+    {
+      "name": "Private",
+      "description": "Endpoints that require authentication and return sensitive data"
+    }
+  ],
+  "paths": {
+    "/api/handlers/bops/public/applications": {
+      "get": {
+        "tags": [
+          "BOPS Handler"
+        ],
+        "summary": "Get published applications",
+        "description": "Retrieves a redacted list of all applications, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "publishedAt",
+                "receivedAt"
+              ]
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public applications endpoint response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.applications.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiHandlersBopsPublicApplications"
+      }
+    },
+    "/api/handlers/bops/public/applications/{applicationId}": {
+      "get": {
+        "tags": [
+          "BOPS Handler"
+        ],
+        "summary": "Get published application",
+        "description": "Retrieves a single redacted application, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.applications.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiHandlersBopsPublicApplicationsByApplicationId"
+      }
+    },
+    "/api/handlers/bops/public/applications/{applicationId}/documents": {
+      "get": {
+        "tags": [
+          "BOPS Handler"
+        ],
+        "summary": "Get published documents",
+        "description": "Retrieves a list of all redacted documents for a specific application, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "publishedAt",
+                "name"
+              ]
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "accessRoadsRightsOfWayDetails",
+                "advertsDrawings",
+                "affordableHousingStatement",
+                "arboriculturistReport",
+                "bankStatement",
+                "basementImpactStatement",
+                "bioaerosolAssessment",
+                "birdstrikeRiskManagementPlan",
+                "boreholeOrTrialPitAnalysis",
+                "buildingControlCertificate",
+                "conditionSurvey",
+                "constructionInvoice",
+                "contaminationReport",
+                "councilTaxBill",
+                "crimePreventionStrategy",
+                "designAndAccessStatement",
+                "disabilityExemptionEvidence",
+                "ecologyReport",
+                "elevations.existing",
+                "elevations.proposed",
+                "emissionsMitigationAndMonitoringScheme",
+                "energyStatement",
+                "environmentalImpactAssessment",
+                "externalMaterialsDetails",
+                "fireSafetyReport",
+                "floodRiskAssessment",
+                "floorPlan.existing",
+                "floorPlan.proposed",
+                "foulDrainageAssessment",
+                "geodiversityAssessment",
+                "hedgerowsInformation",
+                "hedgerowsInformation.plantingDate",
+                "heritageStatement",
+                "hydrologicalAssessment",
+                "hydrologyReport",
+                "internalElevations",
+                "internalSections",
+                "joinersReport",
+                "joinerySections",
+                "landContaminationAssessment",
+                "landscapeAndVisualImpactAssessment",
+                "landscapeStrategy",
+                "lightingAssessment",
+                "litterVerminAndBirdControlDetails",
+                "locationPlan",
+                "methodStatement",
+                "mineralsAndWasteAssessment",
+                "necessaryInformation",
+                "newDwellingsSchedule",
+                "noiseAssessment",
+                "openSpaceAssessment",
+                "otherDocument",
+                "otherDrawing",
+                "otherEvidence",
+                "otherSupporting",
+                "parkingPlan",
+                "photographs.existing",
+                "photographs.proposed",
+                "planningStatement",
+                "recycleWasteStorageDetails",
+                "relevantInformation",
+                "residentialUnitsDetails",
+                "roofPlan.existing",
+                "roofPlan.proposed",
+                "sections.existing",
+                "sections.proposed",
+                "sitePlan.existing",
+                "sitePlan.proposed",
+                "sketchPlan",
+                "statementOfCommunityInvolvement",
+                "statutoryDeclaration",
+                "storageTreatmentAndWasteDisposalDetails",
+                "streetScene",
+                "subsidenceReport",
+                "sunlightAndDaylightReport",
+                "sustainabilityStatement",
+                "technicalEvidence",
+                "technicalSpecification",
+                "tenancyAgreement",
+                "tenancyInvoice",
+                "townCentreImpactAssessment",
+                "townCentreSequentialAssessment",
+                "transportAssessment",
+                "travelPlan",
+                "treeAndHedgeLocation",
+                "treeAndHedgeRemovedOrPruned",
+                "treeCanopyCalculator",
+                "treeConditionReport",
+                "treesReport",
+                "treeSurvey",
+                "unitPlan.existing",
+                "unitPlan.proposed",
+                "usePlan.existing",
+                "usePlan.proposed",
+                "utilityBill",
+                "utilitiesStatement",
+                "ventilationStatement",
+                "viabilityAppraisal",
+                "visualisations",
+                "wasteAndRecyclingStrategy",
+                "wasteStorageDetails",
+                "waterEnvironmentAssessment"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.documents.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiHandlersBopsPublicApplicationsByApplicationIdDocuments"
+      }
+    },
+    "/api/handlers/bops/public/applications/{applicationId}/publicComments": {
+      "get": {
+        "tags": [
+          "BOPS Handler"
+        ],
+        "summary": "Get published public comments",
+        "description": "Retrieves a list of all published public comments for a specific application, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "objection",
+                "neutral",
+                "supportive"
+              ]
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "design",
+                "use",
+                "light",
+                "privacy",
+                "access",
+                "noise",
+                "traffic",
+                "other"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "publishedAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.publicComments.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiHandlersBopsPublicApplicationsByApplicationIdPublicComments"
+      }
+    },
+    "/api/handlers/bops/public/applications/{applicationId}/specialistComments": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "security": [],
+        "summary": "Get published specialist comments",
+        "description": "Retrieves a list of all published specialists and their comments for a specific application, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "approved",
+                "amendmentsNeeded",
+                "objected"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "publishedAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.specialists.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiHandlersBopsPublicApplicationsByApplicationIdSpecialistComments"
+      }
+    },
+    "/api/handlers/bops/public/applications/{applicationId}/specialistComments/{specialistId}": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "security": [],
+        "summary": "Get published specialist",
+        "description": "Retrieves a single published specialist's comments, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "specialistId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.specialists.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApiHandlersBopsPublicApplicationsByApplicationIdSpecialistCommentsBySpecialistId"
+      }
+    },
+    "/api/@next/applications": {
+      "get": {
+        "tags": [
+          "Private"
+        ],
+        "summary": "Get applications",
+        "description": "Retrieves an unredacted list of all applications, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "publishedAt",
+                "receivedAt"
+              ]
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/applications.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextApplications"
+      }
+    },
+    "/api/@next/applications/{applicationId}": {
+      "get": {
+        "summary": "Get application",
+        "description": "Retrieves a single unredacted application, currently uses x-client header to filter by client",
+        "tags": [
+          "Private"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/applications.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextApplicationsByApplicationId"
+      }
+    },
+    "/api/@next/applications/{applicationId}/documents": {
+      "get": {
+        "summary": "Get documents",
+        "description": "Retrieves a list of all unredacted documents for a specific application, currently uses x-client header to filter by client",
+        "tags": [
+          "Private"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "publishedAt",
+                "name"
+              ]
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "accessRoadsRightsOfWayDetails",
+                "advertsDrawings",
+                "affordableHousingStatement",
+                "arboriculturistReport",
+                "bankStatement",
+                "basementImpactStatement",
+                "bioaerosolAssessment",
+                "birdstrikeRiskManagementPlan",
+                "boreholeOrTrialPitAnalysis",
+                "buildingControlCertificate",
+                "conditionSurvey",
+                "constructionInvoice",
+                "contaminationReport",
+                "councilTaxBill",
+                "crimePreventionStrategy",
+                "designAndAccessStatement",
+                "disabilityExemptionEvidence",
+                "ecologyReport",
+                "elevations.existing",
+                "elevations.proposed",
+                "emissionsMitigationAndMonitoringScheme",
+                "energyStatement",
+                "environmentalImpactAssessment",
+                "externalMaterialsDetails",
+                "fireSafetyReport",
+                "floodRiskAssessment",
+                "floorPlan.existing",
+                "floorPlan.proposed",
+                "foulDrainageAssessment",
+                "geodiversityAssessment",
+                "hedgerowsInformation",
+                "hedgerowsInformation.plantingDate",
+                "heritageStatement",
+                "hydrologicalAssessment",
+                "hydrologyReport",
+                "internalElevations",
+                "internalSections",
+                "joinersReport",
+                "joinerySections",
+                "landContaminationAssessment",
+                "landscapeAndVisualImpactAssessment",
+                "landscapeStrategy",
+                "lightingAssessment",
+                "litterVerminAndBirdControlDetails",
+                "locationPlan",
+                "methodStatement",
+                "mineralsAndWasteAssessment",
+                "necessaryInformation",
+                "newDwellingsSchedule",
+                "noiseAssessment",
+                "openSpaceAssessment",
+                "otherDocument",
+                "otherDrawing",
+                "otherEvidence",
+                "otherSupporting",
+                "parkingPlan",
+                "photographs.existing",
+                "photographs.proposed",
+                "planningStatement",
+                "recycleWasteStorageDetails",
+                "relevantInformation",
+                "residentialUnitsDetails",
+                "roofPlan.existing",
+                "roofPlan.proposed",
+                "sections.existing",
+                "sections.proposed",
+                "sitePlan.existing",
+                "sitePlan.proposed",
+                "sketchPlan",
+                "statementOfCommunityInvolvement",
+                "statutoryDeclaration",
+                "storageTreatmentAndWasteDisposalDetails",
+                "streetScene",
+                "subsidenceReport",
+                "sunlightAndDaylightReport",
+                "sustainabilityStatement",
+                "technicalEvidence",
+                "technicalSpecification",
+                "tenancyAgreement",
+                "tenancyInvoice",
+                "townCentreImpactAssessment",
+                "townCentreSequentialAssessment",
+                "transportAssessment",
+                "travelPlan",
+                "treeAndHedgeLocation",
+                "treeAndHedgeRemovedOrPruned",
+                "treeCanopyCalculator",
+                "treeConditionReport",
+                "treesReport",
+                "treeSurvey",
+                "unitPlan.existing",
+                "unitPlan.proposed",
+                "usePlan.existing",
+                "usePlan.proposed",
+                "utilityBill",
+                "utilitiesStatement",
+                "ventilationStatement",
+                "viabilityAppraisal",
+                "visualisations",
+                "wasteAndRecyclingStrategy",
+                "wasteStorageDetails",
+                "waterEnvironmentAssessment"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/documents.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextApplicationsByApplicationIdDocuments"
+      }
+    },
+    "/api/@next/applications/{applicationId}/documents/{documentId}": {
+      "get": {
+        "summary": "Get document",
+        "description": "Retrieves a single unredacted application document information, currently uses x-client header to filter by client",
+        "tags": [
+          "Private"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/documents.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextApplicationsByApplicationIdDocumentsByDocumentId"
+      }
+    },
+    "/api/@next/applications/{applicationId}/publicComments": {
+      "get": {
+        "summary": "Get public comments",
+        "description": "Retrieves a list of all public comments for a specific application, currently uses x-client header to filter by client",
+        "tags": [
+          "Private"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "objection",
+                "neutral",
+                "supportive"
+              ]
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "design",
+                "use",
+                "light",
+                "privacy",
+                "access",
+                "noise",
+                "traffic",
+                "other"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "publishedAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicComments.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextApplicationsByApplicationIdPublicComments"
+      },
+      "post": {
+        "security": [],
+        "summary": "Send public comment",
+        "description": "Creates a new public comment for a specific application, currently uses x-client header to filter by client",
+        "tags": [
+          "Private"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "A public comment and any associated metadata, including sensitive information",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/publicComments.submit.body"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/publicComments.submit.body"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/publicComments.submit.body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/empty200"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "postApi@nextApplicationsByApplicationIdPublicComments"
+      }
+    },
+    "/api/@next/applications/{applicationId}/publicComments/{publicCommentId}": {
+      "get": {
+        "summary": "Get public comment",
+        "description": "Retrieves a single application public comment, currently uses x-client header to filter by client",
+        "tags": [
+          "Private"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicComments.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextApplicationsByApplicationIdPublicCommentsByPublicCommentId"
+      }
+    },
+    "/api/@next/applications/{applicationId}/specialistComments": {
+      "get": {
+        "summary": "Get specialist comments",
+        "description": "Retrieves a list of all specialists and their comments for a specific application, currently uses x-client header to filter by client",
+        "tags": [
+          "Private"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "approved",
+                "amendmentsNeeded",
+                "objected"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "publishedAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/specialists.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextApplicationsByApplicationIdSpecialistComments"
+      }
+    },
+    "/api/@next/applications/{applicationId}/specialistComments/{specialistId}": {
+      "get": {
+        "summary": "Get specialist",
+        "description": "Retrieves a single specialist's comments, currently uses x-client header to filter by client",
+        "tags": [
+          "Private"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "specialistId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/specialists.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextApplicationsByApplicationIdSpecialistCommentsBySpecialistId"
+      }
+    },
+    "/api/@next/public/applications": {
+      "get": {
+        "summary": "Get published applications",
+        "description": "Retrieves a redacted list of all applications, currently uses x-client header to filter by client",
+        "tags": [
+          "Public"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "publishedAt",
+                "receivedAt"
+              ]
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "reference",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public applications endpoint response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.applications.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextPublicApplications"
+      }
+    },
+    "/api/@next/public/applications/{applicationId}": {
+      "get": {
+        "summary": "Get published application",
+        "description": "Retrieves a single redacted application, currently uses x-client header to filter by client",
+        "tags": [
+          "Public"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.applications.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextPublicApplicationsByApplicationId"
+      }
+    },
+    "/api/@next/public/applications/{applicationId}/documents": {
+      "get": {
+        "summary": "Get published documents",
+        "description": "Retrieves a list of all redacted documents for a specific application, currently uses x-client header to filter by client",
+        "tags": [
+          "Public"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "publishedAt",
+                "name"
+              ]
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "accessRoadsRightsOfWayDetails",
+                "advertsDrawings",
+                "affordableHousingStatement",
+                "arboriculturistReport",
+                "bankStatement",
+                "basementImpactStatement",
+                "bioaerosolAssessment",
+                "birdstrikeRiskManagementPlan",
+                "boreholeOrTrialPitAnalysis",
+                "buildingControlCertificate",
+                "conditionSurvey",
+                "constructionInvoice",
+                "contaminationReport",
+                "councilTaxBill",
+                "crimePreventionStrategy",
+                "designAndAccessStatement",
+                "disabilityExemptionEvidence",
+                "ecologyReport",
+                "elevations.existing",
+                "elevations.proposed",
+                "emissionsMitigationAndMonitoringScheme",
+                "energyStatement",
+                "environmentalImpactAssessment",
+                "externalMaterialsDetails",
+                "fireSafetyReport",
+                "floodRiskAssessment",
+                "floorPlan.existing",
+                "floorPlan.proposed",
+                "foulDrainageAssessment",
+                "geodiversityAssessment",
+                "hedgerowsInformation",
+                "hedgerowsInformation.plantingDate",
+                "heritageStatement",
+                "hydrologicalAssessment",
+                "hydrologyReport",
+                "internalElevations",
+                "internalSections",
+                "joinersReport",
+                "joinerySections",
+                "landContaminationAssessment",
+                "landscapeAndVisualImpactAssessment",
+                "landscapeStrategy",
+                "lightingAssessment",
+                "litterVerminAndBirdControlDetails",
+                "locationPlan",
+                "methodStatement",
+                "mineralsAndWasteAssessment",
+                "necessaryInformation",
+                "newDwellingsSchedule",
+                "noiseAssessment",
+                "openSpaceAssessment",
+                "otherDocument",
+                "otherDrawing",
+                "otherEvidence",
+                "otherSupporting",
+                "parkingPlan",
+                "photographs.existing",
+                "photographs.proposed",
+                "planningStatement",
+                "recycleWasteStorageDetails",
+                "relevantInformation",
+                "residentialUnitsDetails",
+                "roofPlan.existing",
+                "roofPlan.proposed",
+                "sections.existing",
+                "sections.proposed",
+                "sitePlan.existing",
+                "sitePlan.proposed",
+                "sketchPlan",
+                "statementOfCommunityInvolvement",
+                "statutoryDeclaration",
+                "storageTreatmentAndWasteDisposalDetails",
+                "streetScene",
+                "subsidenceReport",
+                "sunlightAndDaylightReport",
+                "sustainabilityStatement",
+                "technicalEvidence",
+                "technicalSpecification",
+                "tenancyAgreement",
+                "tenancyInvoice",
+                "townCentreImpactAssessment",
+                "townCentreSequentialAssessment",
+                "transportAssessment",
+                "travelPlan",
+                "treeAndHedgeLocation",
+                "treeAndHedgeRemovedOrPruned",
+                "treeCanopyCalculator",
+                "treeConditionReport",
+                "treesReport",
+                "treeSurvey",
+                "unitPlan.existing",
+                "unitPlan.proposed",
+                "usePlan.existing",
+                "usePlan.proposed",
+                "utilityBill",
+                "utilitiesStatement",
+                "ventilationStatement",
+                "viabilityAppraisal",
+                "visualisations",
+                "wasteAndRecyclingStrategy",
+                "wasteStorageDetails",
+                "waterEnvironmentAssessment"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.documents.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextPublicApplicationsByApplicationIdDocuments"
+      }
+    },
+    "/api/@next/public/applications/{applicationId}/documents/{documentId}": {
+      "get": {
+        "summary": "Get published document",
+        "description": "Retrieves a single redacted application document information, currently uses x-client header to filter by client",
+        "tags": [
+          "Public"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.documents.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextPublicApplicationsByApplicationIdDocumentsByDocumentId"
+      }
+    },
+    "/api/@next/public/applications/{applicationId}/publicComments": {
+      "get": {
+        "summary": "Get published public comments",
+        "description": "Retrieves a list of all published public comments for a specific application, currently uses x-client header to filter by client",
+        "tags": [
+          "Public"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "objection",
+                "neutral",
+                "supportive"
+              ]
+            }
+          },
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "design",
+                "use",
+                "light",
+                "privacy",
+                "access",
+                "noise",
+                "traffic",
+                "other"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "publishedAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.publicComments.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextPublicApplicationsByApplicationIdPublicComments"
+      }
+    },
+    "/api/@next/public/applications/{applicationId}/publicComments/{publicCommentId}": {
+      "get": {
+        "summary": "Get published public comment",
+        "description": "Retrieves a single published application public comment, currently uses x-client header to filter by client",
+        "tags": [
+          "Public"
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publicCommentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.publicComments.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextPublicApplicationsByApplicationIdPublicCommentsByPublicCommentId"
+      }
+    },
+    "/api/@next/public/applications/{applicationId}/specialistComments": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "security": [],
+        "summary": "Get published specialist comments",
+        "description": "Retrieves a list of all published specialists and their comments for a specific application, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sentiment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "approved",
+                "amendmentsNeeded",
+                "objected"
+              ]
+            }
+          },
+          {
+            "name": "publishedAtFrom",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publishedAtTo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "const": "publishedAt",
+              "type": "string"
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.specialists.all.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextPublicApplicationsByApplicationIdSpecialistComments"
+      }
+    },
+    "/api/@next/public/applications/{applicationId}/specialistComments/{specialistId}": {
+      "get": {
+        "tags": [
+          "Public"
+        ],
+        "security": [],
+        "summary": "Get published specialist",
+        "description": "Retrieves a single published specialist's comments, currently uses x-client header to filter by client",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "specialistId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "resultsPerPage",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "default": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "x-client",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "camden"
+              ]
+            }
+          },
+          {
+            "name": "x-service",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "maxLength": 100,
+              "type": "string",
+              "examples": [
+                "documentation-example"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "#ApiResponse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/public.specialists.single.response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/404"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/422"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/500"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getApi@nextPublicApplicationsByApplicationIdSpecialistCommentsBySpecialistId"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "400": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object",
+        "title": "Bad Request"
+      },
+      "404": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object",
+        "title": "Not Found"
+      },
+      "422": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object",
+        "title": "Unprocessable Entity"
+      },
+      "500": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object",
+        "title": "Internal Server Error"
+      },
+      "empty200": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object",
+        "title": "OK"
+      },
+      "PostSubmissionPublishedApplication": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "title": "PostSubmissionPublishedApplication"
+      },
+      "PostSubmissionApplication": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "title": "PostSubmissionApplication"
+      },
+      "applications.all.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "applications.all.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "applications.single.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "applications.single.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.applications.all.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.applications.all.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.applications.single.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.applications.single.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "documents.all.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "documents.all.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "documents.all.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "documents.single.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "documents.single.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.documents.all.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.documents.all.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.documents.all.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.documents.single.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.documents.single.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "publicComments.all.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "publicComments.all.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "publicComments.all.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "publicComments.single.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "publicComments.single.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "publicComments.submit.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "publicComments.submit.body": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.publicComments.all.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.publicComments.all.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.publicComments.all.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.publicComments.single.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.publicComments.single.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "specialists.all.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "specialists.all.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "specialists.all.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "specialists.single.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "specialists.single.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.specialists.all.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.specialists.all.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.specialists.all.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.specialists.single.params": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.specialists.single.query": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      },
+      "public.specialists.single.response": {
+        "x-omitted": "Schema body omitted from this copy; see the upstream openapi.json",
+        "type": "object"
+      }
+    }
+  }
+}

@@ -84,6 +84,7 @@ Contains shared libraries used across applications
 - `@dpr/dev-config` - Development configuration for the packages in this monorepo, included eslint and base typescript configurations
 - `@dpr/libs` - A shared library of common utilities to reduce code duplication and consolidate dependencies across packages.
 - `@dpr/odp-schemas` - The post submission schema in typebox form - **eventually this will be replaced by the `digital-planning-data-schemas` package**
+- `@dpr/schema-validator` - ODP conformance checker: a static site (GitHub Pages) and CLI that check planning application JSON and LPA APIs against `digital-planning-data-schemas`, as blocks × compliance levels, with VS Code-style inline errors
 - `@dpr/ui` - Contains react components, styles and a storybook for the Digital Planning Register that comply with Post-submission schema. **Eventually all DPR components will come from here**
 
 ### **`/playground`**
@@ -240,7 +241,28 @@ bun workspace @dpr/admin bun run dev
 
 ### Creating new packages
 
-When creating a new package you will need to ensure that the standard commands are included in the `package.json` of the new package.
+Use the scaffolding script rather than creating packages by hand. It applies the conventions below
+(scripts, catalog dependencies, TypeScript config, ports and env config) for you:
+
+```bash
+bun run create <name>                    # asks for anything you don't pass
+bun run create <name> --type library|server|web --dir packages|apps|handlers|converters|playground --description "..."
+bun run create <name> --dry-run          # show what would be written without changing anything
+```
+
+| Type      | What you get                                                                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `library` | `src/index.ts` and a test; tsconfig extends `base.json`                                                                            |
+| `server`  | An Elysia app with `/health`, `src/server.ts`, `tsconfig.build.json`, `sample.env`, a port and an `ENV_<NAME>` in `@dpr/config`     |
+| `web`     | A Vite + React static site with `base: './'` (works on GitHub Pages), a port and an `ENV_<NAME>` in `@dpr/config`                  |
+
+Every package is named `@dpr/<name>` (`@dpr/handler-<name>` in `handlers/`, `@dpr/converter-<name>` in
+`converters/`), starts with a passing test, and is added to the root catalog so others can depend on it
+with `"@dpr/<name>": "catalog:"`. Run `bun install` afterwards.
+
+The details of those conventions are below, for reference.
+
+When creating a new package by hand you will need to ensure that the standard commands are included in the `package.json` of the new package.
 
 ```json
 {
@@ -340,6 +362,14 @@ A shared library of common utilities to reduce code duplication and consolidate 
 ### - `@dpr/odp-schemas` (packages/odp-schemas)
 
 The post submission schema in typebox form - **eventually this will be replaced by the `digital-planning-data-schemas` package**
+
+### - `@dpr/schema-validator` (packages/schema-validator)
+
+The ODP conformance checker. A static site (GitHub Pages) and a CLI that check planning application JSON (pasted, uploaded or loaded from a URL) and LPA APIs (endpoints, filters, `ApiResponse` wrappers and data). Results are shown per block (Application, Submission, Documents, Public and Specialist comments) at three levels: well-formed, DPR minimum and full standard. Schemas come from `digital-planning-data-schemas`, which is the source of truth, not the TypeBox copy in `@dpr/odp-schemas`. See [its README](packages/schema-validator/README.md).
+
+```bash
+bun workspace @dpr/schema-validator bun run dev    # http://localhost:3002
+```
 
 ### - `@dpr/ui` (packages/ui)
 
