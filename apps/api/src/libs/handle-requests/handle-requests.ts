@@ -104,7 +104,11 @@ const API_PREFIX = '/api/@next'
  * the request stream by then). The upstream Response is returned as is, so
  * Elysia streams it through.
  */
-export const proxy = (client: string, request: Request, body?: unknown) => {
+export const proxy = async (
+  client: string,
+  request: Request,
+  body?: unknown
+) => {
   const { apiUrl } = getClientConfig(client)
   const { pathname, search } = new URL(request.url)
 
@@ -121,11 +125,33 @@ export const proxy = (client: string, request: Request, body?: unknown) => {
   const url = `${apiUrl}${path}${search}`
   if (DEBUG) console.info(`[handle-requests][proxy] ${request.method} ${url}`)
 
-  return fetch(url, {
-    method: request.method,
-    headers,
-    body: hasBody ? JSON.stringify(body) : undefined
-  })
+  const reply = (code: number, message: string, payload: object = {}) =>
+    Response.json(
+      { data: null, ...payload, status: { code, message } },
+      { status: code }
+    )
+
+  try {
+    const res = await fetch(url, {
+      method: request.method,
+      headers,
+      body: hasBody ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(10_000)
+    })
+    // these codes can't carry a body, so report them as 200
+    const code = [204, 205, 304].includes(res.status) ? 200 : res.status
+    const text = await res.text()
+
+    if (code >= 400) return reply(code, 'Upstream request failed')
+    if (!text) return reply(code, 'OK')
+
+    const json = JSON.parse(text)
+    const hasData = json !== null && typeof json === 'object' && 'data' in json
+    return reply(code, 'OK', hasData ? json : { data: json })
+  } catch (error) {
+    console.error(`[handle-requests][proxy] ${url}`, String(error))
+    return reply(502, 'No valid response from upstream')
+  }
 }
 
 /**
