@@ -1,0 +1,34 @@
+{
+  "name": "@dpr/converter-mhclg",
+  "description": "Converts ODP application data to the MHCLG planning application data specification (statutory data).",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "typeconfig": "tsc --showConfig",
+    "lint": "eslint .",
+    "format": "eslint . --fix",
+    "test": "bun run test:unit && bun run coverage",
+    "test:unit": "bun test",
+    "coverage": "bun test --coverage",
+    "clean": "rm -rf coverage",
+    "sync:mappings": "bun run src/scripts/sync-application-types.ts",
+    "export": "bun run src/cli.ts export"
+  },
+  "dependencies": {
+    "@dpr/odp-schemas": "catalog:",
+    "@sinclair/typebox": "catalog:"
+  },
+  "devDependencies": {
+    "@dpr/dev-config": "catalog:",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:",
+    "digital-planning-data-schemas": "file:../../digital-planning-data-schemas-0.7.5.tgz",
+    "@dpr/schema-validator": "catalog:"
+  },
+  "bin": {
+    "converter-mhclg": "src/cli.ts"
+  }
+}

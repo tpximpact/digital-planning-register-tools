@@ -38,6 +38,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@dpr/application-generator": "catalog:",
+        "@dpr/converter-mhclg": "catalog:",
         "@dpr/handler-bops": "catalog:",
         "@dpr/odp-schemas": "catalog:",
         "@elysiajs/cors": "^1.3.3",
@@ -70,6 +71,24 @@
         "@dpr/dev-config": "catalog:",
         "@dpr/test-libs": "catalog:",
         "@types/bun": "catalog:",
+      },
+    },
+    "converters/mhclg": {
+      "name": "@dpr/converter-mhclg",
+      "version": "0.0.0",
+      "bin": {
+        "converter-mhclg": "src/cli.ts",
+      },
+      "dependencies": {
+        "@dpr/odp-schemas": "catalog:",
+        "@sinclair/typebox": "catalog:",
+      },
+      "devDependencies": {
+        "@dpr/dev-config": "catalog:",
+        "@dpr/schema-validator": "catalog:",
+        "@types/bun": "catalog:",
+        "digital-planning-data-schemas": "file:../../digital-planning-data-schemas-0.7.5.tgz",
+        "typescript": "catalog:",
       },
     },
     "handlers/bops": {
@@ -243,6 +262,14 @@
         "@dpr/dev-config": "catalog:",
       },
     },
+    "playground/odp-mhclg-import": {
+      "name": "@dpr/odp-mhclg-import",
+      "devDependencies": {
+        "@dpr/dev-config": "catalog:",
+        "@types/bun": "catalog:",
+        "typescript": "catalog:",
+      },
+    },
     "playground/react-app": {
       "name": "@dpr/react-app",
       "version": "0.0.0",
@@ -283,6 +310,7 @@
     "@dpr/application-generator": "workspace:*",
     "@dpr/config": "workspace:*",
     "@dpr/converter-bops": "workspace:*",
+    "@dpr/converter-mhclg": "workspace:*",
     "@dpr/dev-config": "workspace:*",
     "@dpr/handler-bops": "workspace:*",
     "@dpr/handler-local": "workspace:*",
@@ -380,6 +408,8 @@
 
     "@dpr/converter-bops": ["@dpr/converter-bops@workspace:converters/bops"],
 
+    "@dpr/converter-mhclg": ["@dpr/converter-mhclg@workspace:converters/mhclg"],
+
     "@dpr/dev-config": ["@dpr/dev-config@workspace:packages/dev-config"],
 
     "@dpr/handler-bops": ["@dpr/handler-bops@workspace:handlers/bops"],
@@ -387,6 +417,8 @@
     "@dpr/handler-local": ["@dpr/handler-local@workspace:handlers/local"],
 
     "@dpr/libs": ["@dpr/libs@workspace:packages/libs"],
+
+    "@dpr/odp-mhclg-import": ["@dpr/odp-mhclg-import@workspace:playground/odp-mhclg-import"],
 
     "@dpr/odp-schemas": ["@dpr/odp-schemas@workspace:packages/odp-schemas"],
 

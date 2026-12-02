@@ -47,7 +47,10 @@ const config = tseslint.config(
       '**/node_modules/**',
       '**/.next/**',
       'scripts/**',
-      '**/.storybook/**'
+      '**/.storybook/**',
+      // scratch clones, and code for other repositories with their own lint
+      '**/.work/**',
+      'playground/odp-mhclg-import/overlay/**'
     ]
   },
   {

@@ -1,0 +1,238 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 4c9198e..cf00e54 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ The minor version will be incremented upon a breaking change and the patch version will be
+ incremented for features.
+ 
++## [Unreleased]
++
++### Added
++- `planningApplication` and `planningApplicationDataSpecification` schemas, generated from MHCLG's [planning application data specification](https://github.com/digital-land/planning-application-data-specification) by `pnpm import-planning-spec`, with typed examples and tests. See "MHCLG planning application schemas" in the README
++- Statutory publication endpoints in `openapi.json` and `openapi.yaml`, marked "MHCLG planning application data (draft specification)": `GET /api/@next/public/statutory`, `GET /api/@next/public/statutory/{dataset}` (JSON or CSV) and `GET /api/@next/public/applications/{applicationId}/statutory`. See "Statutory publication" in IMPLEMENTATION.md
++
++### Fixed
++- `tsconfig.json` includes Node types, which TypeScript 6 no longer loads by default, so `pnpm check` and `pnpm build-json-examples` run again
++- `pnpm build-json-examples` creates missing directories for nested examples
++- `.npmrc` hoists `eslint` and `prettier` as pnpm 9 did, so `pnpm lint` (gts) finds `eslint` after a fresh install
++
+ ## [0.7.9] - 2026-11-10
+ 
+ ### Changed
+diff --git a/IMPLEMENTATION.md b/IMPLEMENTATION.md
+index 658dea3..145dfe7 100644
+--- a/IMPLEMENTATION.md
++++ b/IMPLEMENTATION.md
+@@ -194,6 +194,9 @@ Pass the coordinates as a comma-separated string of longitude and latitude pairs
+ | GET         | `/api/@next/public/applications/{applicationId}/publicComments/{publicCommentId}`  | YES    | NO           | NO   | NO     |
+ | GET         | `/api/@next/public/applications/{applicationId}/specialistComments`                | YES    | YES          | YES  | YES    |
+ | GET         | `/api/@next/public/applications/{applicationId}/specialistComments/{specialistId}` | YES    | YES \*\*\*\* | YES  | YES    |
++| GET         | `/api/@next/public/applications/{applicationId}/statutory`                         | YES    | NO           | NO   | NO     |
++| GET         | `/api/@next/public/statutory`                                                      | YES    | NO           | NO   | NO     |
++| GET         | `/api/@next/public/statutory/{dataset}`                                            | YES    | NO           | NO   | NO     |
+ | GET         | `/api/@next/applications`                                                          | NO     | YES          | YES  | YES    |
+ | GET         | `/api/@next/applications/{applicationId}`                                          | NO     | NO           | NO   | NO     |
+ | GET         | `/api/@next/applications/{applicationId}/documents`                                | NO     | YES          | YES  | YES    |
+@@ -205,6 +208,41 @@ Pass the coordinates as a comma-separated string of longitude and latitude pairs
+ | POST        | `/api/@next/applications/{applicationId}/publicComments`                           | NO     | n/a          | n/a  | n/a    |
+ | POST        | `/api/@next/applications/{applicationId}/specialistComments`                       | NO     | n/a          | n/a  | n/a    |
+ 
++## Statutory publication: MHCLG planning application data (draft specification)
++
++Local planning authorities are expected to publish data about their planning applications for the [planning data platform](https://www.planning.data.gov.uk/) to collect and index. MHCLG describes that data in its [planning application data specification](https://github.com/digital-land/planning-application-data-specification), imported here as the `planningApplicationDataSpecification` schema (see "MHCLG planning application schemas" in the README). These endpoints publish an implementation's applications in that specification, so a council can point the platform at its ODP API instead of preparing the files by hand.
++
++> [!IMPORTANT]
++> The specification is a **working draft**. Conformance with the planning data platform's collection format (column names, value formats such as dates, WKT and `;`-joined lists) should be confirmed before these files are used as a statutory return. The endpoints are marked "MHCLG planning application data (draft specification)" in [openapi.yaml](./openapi.yaml) and [openapi.json](./openapi.json).
++
++| HTTP Method | Path                                                       | Returns                                                                                                                                     |
++| ----------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
++| GET         | `/api/@next/public/statutory`                              | The specification (name, repository, commit, status), how many published applications were used, and per dataset its record count and JSON and CSV links |
++| GET         | `/api/@next/public/statutory/{dataset}`                    | One dataset, with the records of every published application. `?format=csv` or `json` (default), or a `.csv` / `.json` suffix on `{dataset}`. An unknown dataset returns `404` |
++| GET         | `/api/@next/public/applications/{applicationId}/statutory` | A preview for one published application: `specification`, `datasets` (one array per dataset), `gaps` and `coverage`. A missing application returns `404` |
++
++`{dataset}` is one of `planning-application`, `planning-application-data`, `site`, `decision-notice`, `planning-condition`, `decision-condition`, `section-106`, `planning-application-document` and `planning-permission-timeline`. The records of a dataset link to records of other datasets by `reference`, as in the specification. Each dataset's record schema is a component named after its type, for example `planningApplicationDataSpecification.SiteRecord`.
++
++#### Formats
++
++- **JSON**: the usual response structure, with `data` holding an array of records. Fields that have no value are left out.
++- **CSV**: `text/csv; charset=utf-8`, sent as an attachment named after the dataset. A header row with every field of the dataset in specification order, then one row per record. List values (for example `application-types` or `uprns`) are joined with `;`, values containing a comma, quote or line break are quoted, and lines end with CRLF. Geometries are Well-Known Text (WKT) and dates are `YYYY-MM-DD`.
++- **Field names** are kebab-case and spelled exactly as in the specification (`reference`, `planning-application`, `received-date`, `address-text`), not camelCase as in the other ODP schemas.
++
++#### Source data
++
++The records are derived from each application's `PostSubmissionPublishedApplication`: the same redacted, public data that `/api/@next/public/applications` returns. Nothing comes from the private `PostSubmissionApplication`, so statutory publication can never expose more than the public register.
++
++The per-application preview reports what could not be filled. Each item in `gaps` names the dataset and field, its requirement level (`MUST`, `SHOULD`, `MAY`) and why: `no-source` (ODP has nowhere to hold it), `missing` (ODP can hold it but this application does not), `unmapped` (the ODP value has no MHCLG code) or `default` (filled with the codelist value for unknown or not assessed). `coverage.must` counts the `MUST` fields that were filled, defaulted and missing.
++
++#### Known gaps
++
++- **Conditions**: `planning-condition` and `decision-condition` are always empty. ODP does not model a condition imposed on a permission, or which decision notice imposed or discharged it.
++- **Section 106**: `section-106` is always empty. ODP has no section 106 agreements.
++- **Appeals**: the specification has no appeal dataset, so ODP's appeal data is not published here.
++- **`documentation-url`**: ODP has no landing page for an application or decision. It is filled only if the implementation provides a URL template (for example its public register page), and is otherwise a `MUST` gap.
++- Other fields ODP does not hold, such as `planning-performance-agreement`, are set to the specification's codelist value for unknown, and reported as `default` gaps.
++
+ > [!WARNING]
+ > The details below are out of date, latest details can be found in the [openapi.yaml](./openapi.yaml) file or the [openapi.json](./openapi.json) file.
+ > You can see these files rendered in a more user friendly way using [Swagger Editor](https://swagger.io/tools/swagger-editor/) or using the Digital Planning Register's [API documentation page](https://dpr-backend-production-1345166d23b1.herokuapp.com/docs) ([swagger version](https://dpr-backend-production-1345166d23b1.herokuapp.com/swagger))
+diff --git a/package.json b/package.json
+index 8e1a8a7..7367ccf 100644
+--- a/package.json
++++ b/package.json
+@@ -17,6 +17,7 @@
+     "build": "pnpm build-schema && pnpm build-json-examples",
+     "build-json-examples": "pnpm ts-node scripts/build-json-examples.ts",
+     "build-schema": "bash scripts/build-schema.sh",
++    "import-planning-spec": "pnpm ts-node scripts/import-planning-spec.ts",
+     "lint": "gts lint",
+     "check": "tsc --noEmit",
+     "fix": "gts fix",
+@@ -40,7 +41,8 @@
+     "jsonschema": "^1.4.1",
+     "rimraf": "^6.1.3",
+     "typescript": "~6.0.3",
+-    "vitest": "^5.0.5"
++    "vitest": "^5.0.5",
++    "yaml": "^2.9.1"
+   },
+   "dependencies": {
+     "ajv": "^8.20.0",
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 0657073..2638239 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -47,7 +47,10 @@ importers:
+         version: 6.0.3
+       vitest:
+         specifier: ^5.0.5
+-        version: 5.0.5(@types/node@25.6.0)(vite@8.3.0(@types/node@25.6.0))
++        version: 5.0.5(@types/node@25.6.0)(vite@8.3.0(@types/node@25.6.0)(yaml@2.9.1))
++      yaml:
++        specifier: ^2.9.1
++        version: 2.9.1
+ 
+ packages:
+ 
+@@ -2063,6 +2066,11 @@ packages:
+   yallist@4.0.0:
+     resolution: {integrity: sha512-3wdGidZyq5PB084XLES5TpOSRA3wjXAlIWMhum2kRcv/41Sn2emQ0dycQW4uZXLejwKvg6EsvbdlVL+FYEct7A==}
+ 
++  yaml@2.9.1:
++    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
++    engines: {node: '>= 14.6'}
++    hasBin: true
++
+   yargs-parser@20.2.9:
+     resolution: {integrity: sha512-y11nGElTIV+CT3Zv9t7VKl+Q3hTQoT9a1Qzezhhl6Rp21gJ/IVTW7Z3y9EWXhuUBC2Shnf+DX0antecpAwSP8w==}
+     engines: {node: '>=10'}
+@@ -2348,14 +2356,14 @@ snapshots:
+       '@typescript-eslint/types': 8.70.1
+       eslint-visitor-keys: 5.0.1
+ 
+-  '@vitest/mocker@5.0.5(vite@8.3.0(@types/node@25.6.0))':
++  '@vitest/mocker@5.0.5(vite@8.3.0(@types/node@25.6.0)(yaml@2.9.1))':
+     dependencies:
+       '@jridgewell/trace-mapping': 0.3.31
+       '@vitest/spy': 5.0.5
+       estree-walker: 3.0.3
+       magic-string: 1.4.5
+     optionalDependencies:
+-      vite: 8.3.0(@types/node@25.6.0)
++      vite: 8.3.0(@types/node@25.6.0)(yaml@2.9.1)
+ 
+   '@vitest/spy@5.0.5': {}
+ 
+@@ -3968,7 +3976,7 @@ snapshots:
+       spdx-correct: 3.2.0
+       spdx-expression-parse: 3.0.1
+ 
+-  vite@8.3.0(@types/node@25.6.0):
++  vite@8.3.0(@types/node@25.6.0)(yaml@2.9.1):
+     dependencies:
+       lightningcss: 1.33.0
+       picomatch: 4.0.7
+@@ -3978,11 +3986,12 @@ snapshots:
+     optionalDependencies:
+       '@types/node': 25.6.0
+       fsevents: 2.3.3
++      yaml: 2.9.1
+ 
+-  vitest@5.0.5(@types/node@25.6.0)(vite@8.3.0(@types/node@25.6.0)):
++  vitest@5.0.5(@types/node@25.6.0)(vite@8.3.0(@types/node@25.6.0)(yaml@2.9.1)):
+     dependencies:
+       '@types/chai': 5.2.3
+-      '@vitest/mocker': 5.0.5(vite@8.3.0(@types/node@25.6.0))
++      '@vitest/mocker': 5.0.5(vite@8.3.0(@types/node@25.6.0)(yaml@2.9.1))
+       chai: 6.3.0
+       es-module-lexer: 2.3.2
+       expect-type: 1.4.0
+@@ -3993,7 +4002,7 @@ snapshots:
+       tinybench: 6.2.2
+       tinyexec: 1.3.1
+       tinyglobby: 0.2.17
+-      vite: 8.3.0(@types/node@25.6.0)
++      vite: 8.3.0(@types/node@25.6.0)(yaml@2.9.1)
+       why-is-node-running: 3.2.1
+     optionalDependencies:
+       '@types/node': 25.6.0
+@@ -4029,6 +4038,8 @@ snapshots:
+ 
+   yallist@4.0.0: {}
+ 
++  yaml@2.9.1: {}
++
+   yargs-parser@20.2.9: {}
+ 
+   yn@3.1.1: {}
+diff --git a/scripts/build-json-examples.ts b/scripts/build-json-examples.ts
+index 700a1a6..c8b7d20 100644
+--- a/scripts/build-json-examples.ts
++++ b/scripts/build-json-examples.ts
+@@ -9,6 +9,7 @@ const convertTypeScriptObjectToJSON = async (input: string, output: string) => {
+ 
+     // Convert to JSON and write to file
+     const json = JSON.stringify(object, null, 2);
++    fs.mkdirSync(path.dirname(output), {recursive: true});
+     fs.writeFileSync(output, json);
+ 
+     console.log(`Converted ${input} to ${output}`);
+@@ -32,7 +33,10 @@ const walkDirectory = async (dir: string) => {
+     } else if (path.extname(filePath) === '.ts') {
+       // Write file to mirrored directory, outside the /data folder where the TS examples are stored
+       const jsonExampleFilePath = path.join(
+-        dir.split(path.sep).filter(segment => segment !== 'data').join(path.sep),
++        dir
++          .split(path.sep)
++          .filter(segment => segment !== 'data')
++          .join(path.sep),
+         `${path.basename(file, '.ts')}.json`,
+       );
+       await convertTypeScriptObjectToJSON(filePath, jsonExampleFilePath);
+diff --git a/scripts/build-schema.sh b/scripts/build-schema.sh
+index ac67704..86340a2 100755
+--- a/scripts/build-schema.sh
++++ b/scripts/build-schema.sh
+@@ -10,8 +10,8 @@ version="${VERSION:-@next}"
+ 
+ echo "Version set to $version"
+ 
+-dirs=("application" "preApplication" "prototypeApplication" "postSubmissionApplication" "postSubmissionPublishedApplication" "enforcement")
+-types=("Application" "PreApplication" "PrototypeApplication" "PostSubmissionApplication" "PostSubmissionPublishedApplication" "Enforcement")
++dirs=("application" "preApplication" "prototypeApplication" "postSubmissionApplication" "postSubmissionPublishedApplication" "enforcement" "planningApplication" "planningApplicationDataSpecification")
++types=("Application" "PreApplication" "PrototypeApplication" "PostSubmissionApplication" "PostSubmissionPublishedApplication" "Enforcement" "PlanningApplication" "PlanningApplicationDataSpecification")
+ 
+ for i in "${!dirs[@]}"; do
+   dir=${dirs[$i]}
+diff --git a/tsconfig.json b/tsconfig.json
+index 502ea72..7d843db 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -7,6 +7,7 @@
+     "esModuleInterop": true,
+     "resolveJsonModule": true,
+     "composite": true,
++    "types": ["node"],
+     "declarationMap": true
+   },
+   "include": [

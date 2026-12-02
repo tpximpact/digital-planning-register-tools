@@ -52,6 +52,17 @@ Technologies used:
 - [Husky](https://typicode.github.io/husky/#/) - Git hooks
 - [GitHub Actions](https://github.com/features/actions) - CI/CD
 
+## MHCLG statutory data
+
+This branch adds MHCLG's [planning application data specification](https://github.com/digital-land/planning-application-data-specification)
+to the ODP schemas, and the statutory files LPAs must publish for the planning data platform: a
+converter and export CLI (`@dpr/converter-mhclg`), DPR API endpoints (`/api/@next/public/statutory`)
+and a patch for the ODP schemas repository. Start with [docs/mhclg-statutory.md](docs/mhclg-statutory.md).
+
+```bash
+bun run demo:mhclg          # demo LPA API + DPR API + export CLI, then prints a summary (--once to exit)
+```
+
 ## Monorepo Structure
 
 This repository is a _monorepo_. The structure is as follows:
@@ -68,6 +79,7 @@ Contains applications, client and server, such as the api and the admin interfac
 Contains methods and functions used to convert different payloads into ODP format
 
 - `@dpr/converter-bops` - A utility module for converting data from the Back Office Planning System (BOPS) API to the ODP Post-submission format.
+- `@dpr/converter-mhclg` - Converts ODP application data to MHCLG planning application data (draft specification), the statutory data for LPAs, with a report of the fields ODP cannot fill.
 
 ### **`/handlers`**
 
@@ -335,9 +347,34 @@ bunx drizzle-kit generate --custom --name=seed-clients
 
 The application programming interface (API) for the Digital Planning Register
 
+#### Statutory data: MHCLG planning application data (draft specification)
+
+Built from the client's **published** applications only (fetched through the same handler as
+`/public/applications`, every page), converted with `@dpr/converter-mhclg`:
+
+| Endpoint | Returns |
+| --- | --- |
+| `GET /api/@next/public/statutory` | The datasets, with record counts and links to their JSON and CSV downloads |
+| `GET /api/@next/public/statutory/{dataset}` | One dataset across all published applications. `?format=csv` (or a `.csv` suffix) for CSV, JSON by default |
+| `GET /api/@next/public/applications/{applicationId}/statutory` | Preview: every dataset for one application, plus `gaps` and MUST `coverage`. 404 if the application does not exist |
+
+Datasets: `planning-application`, `planning-application-data`, `site`, `decision-notice`,
+`planning-condition`, `decision-condition`, `section-106`, `planning-application-document`,
+`planning-permission-timeline`. Field names and column order follow the specification. The
+specification is a working draft, and conformance with the planning data platform's collection
+format should be confirmed. There is deliberately no private variant: statutory publication is
+public, and converting internal data risks publishing un-redacted personal data. The paging and
+conversion code is shared with the LPA export CLI in `@dpr/converter-mhclg`. See
+[converters/mhclg/README.md](converters/mhclg/README.md) for the mapping and its gaps, and
+[docs/mhclg-statutory.md](docs/mhclg-statutory.md) for the overview.
+
 ### `@dpr/converter-bops` (converters/converter-bops)
 
 A utility module for converting data from the Back Office Planning System (BOPS) API to the ODP Post-submission format.
+
+### `@dpr/converter-mhclg` (converters/mhclg)
+
+Converts ODP application data to MHCLG planning application data (draft specification), and has an export CLI for LPAs (`bunx @dpr/converter-mhclg export --from <odp-api-root> --out ./statutory`). See [converters/mhclg/README.md](converters/mhclg/README.md).
 
 ### `@dpr/handler-bops` (handlers/handler-bops)
 

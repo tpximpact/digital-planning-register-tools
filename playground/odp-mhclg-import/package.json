@@ -1,0 +1,21 @@
+{
+  "name": "@dpr/odp-mhclg-import",
+  "description": "Builds the ODP schemas pull request that imports MHCLG's planning application data specification",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "setup": "bun tools/setup.ts",
+    "apply": "bun tools/apply.ts",
+    "import": "bun tools/import.ts",
+    "verify": "bun tools/verify.ts",
+    "export": "bun tools/export.ts",
+    "openapi-fragment": "bun tools/openapi-fragment.ts",
+    "all": "bun tools/apply.ts && bun tools/import.ts && bun tools/verify.ts && bun tools/export.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@dpr/dev-config": "catalog:",
+    "@types/bun": "catalog:",
+    "typescript": "catalog:"
+  }
+}

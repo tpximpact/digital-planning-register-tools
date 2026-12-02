@@ -18,6 +18,20 @@ import { api } from './modules/api'
 import { requireClientHeaders } from './libs/client-headers'
 import { docs } from './modules/open-api'
 import { dispatch, envelope, proxy, unhandled } from './libs/handle-requests'
+import {
+  buildPublished,
+  convertPublished,
+  csvResponse,
+  datasetNotFound,
+  fetchAllPublishedApplications,
+  fetchPublishedApplication,
+  parseDataset,
+  STATUTORY_NOTE,
+  STATUTORY_TITLE,
+  statutoryIndex,
+  toCsvRows
+} from './libs/statutory'
+import { OkResponseObject } from './libs/standard-responses/standard-response-objects'
 
 /**
  * @file Types for authentication middleware
@@ -389,6 +403,38 @@ const app = (userOptions?: ApiOptions) => {
               }
             )
             .get(
+              `/applications/:applicationId/statutory`,
+              async ({ handler, client, params, request, set }) => {
+                const result = await fetchPublishedApplication(
+                  { handler, client, request },
+                  params.applicationId
+                )
+                if (!result.ok) {
+                  set.status = result.status.code
+                  return { data: null, status: result.status }
+                }
+                return {
+                  data: convertPublished(request, result.data),
+                  status: OkResponseObject
+                }
+              },
+              {
+                params: 'public.applications.single.params',
+                ...(options.generateDocs && {
+                  response: {
+                    200: t.Union([
+                      t.Ref('public.applications.statutory.response'),
+                      t.Ref('empty200')
+                    ])
+                  }
+                }),
+                detail: {
+                  summary: `Preview published application as ${STATUTORY_TITLE}`,
+                  description: `Converts a single published (redacted) application into every dataset of the ${STATUTORY_TITLE}, with a \`gaps\` report of the fields ODP could not fill and the MUST field coverage. A preview: use /public/statutory/{dataset} for the downloads. Returns 404 when the application does not exist. ${STATUTORY_NOTE}`
+                }
+              }
+            )
+            .get(
               `/applications/:applicationId/documents`,
               ({ handler, client, query, params, request }) =>
                 dispatch(handler, {
@@ -583,6 +629,85 @@ const app = (userOptions?: ApiOptions) => {
                   summary: 'Get published specialist',
                   description:
                     "Retrieves a single published specialist's comments, currently uses x-client header to filter by client"
+                }
+              }
+            )
+            .get(
+              `/statutory`,
+              async ({ handler, client, request, set }) => {
+                const result = await fetchAllPublishedApplications({
+                  handler,
+                  client,
+                  request
+                })
+                if (!result.ok) {
+                  set.status = result.status.code
+                  return { data: null, status: result.status }
+                }
+                return statutoryIndex(
+                  request,
+                  buildPublished(request, result.data)
+                )
+              },
+              {
+                ...(options.generateDocs && {
+                  response: {
+                    200: t.Union([
+                      t.Ref('public.statutory.index.response'),
+                      t.Ref('empty200')
+                    ])
+                  }
+                }),
+                detail: {
+                  summary: `List ${STATUTORY_TITLE} datasets`,
+                  description: `Lists the datasets of the ${STATUTORY_TITLE} with the number of records built from all of the client's published applications, and links to their JSON and CSV downloads. ${STATUTORY_NOTE}`
+                }
+              }
+            )
+            .get(
+              `/statutory/:dataset`,
+              async ({ handler, client, params, query, request, set }) => {
+                const { dataset, format } = parseDataset(
+                  params.dataset,
+                  query.format
+                )
+                if (!dataset) {
+                  set.status = 404
+                  return datasetNotFound(params.dataset)
+                }
+                const result = await fetchAllPublishedApplications({
+                  handler,
+                  client,
+                  request
+                })
+                if (!result.ok) {
+                  set.status = result.status.code
+                  return { data: null, status: result.status }
+                }
+                const records = buildPublished(request, result.data)
+                  .datasets[dataset]
+                if (format === 'csv') {
+                  return csvResponse(
+                    toCsvRows(records, dataset),
+                    `${dataset}.csv`
+                  )
+                }
+                return { data: records, status: OkResponseObject }
+              },
+              {
+                params: 'public.statutory.dataset.params',
+                query: 'public.statutory.dataset.query',
+                ...(options.generateDocs && {
+                  response: {
+                    200: t.Union([
+                      t.Ref('public.statutory.dataset.response'),
+                      t.Ref('empty200')
+                    ])
+                  }
+                }),
+                detail: {
+                  summary: `Download a ${STATUTORY_TITLE} dataset`,
+                  description: `One dataset of the ${STATUTORY_TITLE} (planning-application, planning-application-data, site, decision-notice, planning-condition, decision-condition, section-106, planning-application-document or planning-permission-timeline) with the records of all of the client's published applications. Field names are spelled as in the specification. \`?format=csv\` (or a .csv suffix) returns text/csv with one column per field in specification order and list values joined with ;. planning-condition, decision-condition and section-106 are always empty because ODP has no source for them. Unknown datasets return 404. ${STATUTORY_NOTE}`
                 }
               }
             )

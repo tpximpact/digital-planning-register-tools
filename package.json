@@ -21,7 +21,8 @@
     "lint": "eslint .",
     "format": "eslint . --fix",
     "workspace": "bun scripts/workspace",
-    "create": "bun scripts/create-package"
+    "create": "bun scripts/create-package",
+    "demo:mhclg": "bun scripts/demo-mhclg.ts"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
@@ -62,7 +63,8 @@
       "dayjs": "^1.11.18",
       "@faker-js/faker": "^8.4.1",
       "vite": "^7.1.7",
-      "@dpr/schema-validator": "workspace:*"
+      "@dpr/schema-validator": "workspace:*",
+      "@dpr/converter-mhclg": "workspace:*"
     },
     "catalogs": {
       "build": {},

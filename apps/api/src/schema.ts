@@ -44,6 +44,7 @@ import {
 } from '@dpr/odp-schemas/types/schemas/postSubmissionApplication/implementation/Endpoints.ts'
 import { PostSubmissionPublishedApplicationSchema } from '@dpr/odp-schemas/types/schemas/postSubmissionPublishedApplication/index.ts'
 import { PostSubmissionApplicationSchema } from '@dpr/odp-schemas/types/schemas/postSubmissionApplication/index.ts'
+import { statutoryModels } from './libs/statutory/statutory.schema'
 
 export const SchemaModel = new Elysia().model({
   PostSubmissionPublishedApplication: PostSubmissionPublishedApplicationSchema,
@@ -109,7 +110,8 @@ export const SchemaModel = new Elysia().model({
   'public.specialists.single.query':
     PostSubmissionPublishedSpecialistQueryParamsSchema,
   'public.specialists.single.response':
-    PostSubmissionPublishedSpecialistResponseSchema
+    PostSubmissionPublishedSpecialistResponseSchema,
+  ...statutoryModels
 })
 
 export const schemaModels = SchemaModel.models
