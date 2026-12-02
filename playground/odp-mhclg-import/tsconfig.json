@@ -1,0 +1,5 @@
+{
+  "extends": "@dpr/dev-config/typescript/base.json",
+  "include": ["tools"],
+  "exclude": ["node_modules", ".work", "overlay"]
+}

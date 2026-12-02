@@ -140,7 +140,9 @@ When run with `dev` or `preview`, the site also has:
 - **Demo APIs** at `/__demo/good` and `/__demo/broken`, built from the upstream examples. The
   broken one has the mistakes we see in practice: ignored filters, missing pagination fields,
   200 for unknown IDs, an unwrapped documents list, a missing comments endpoint, and un-redacted
-  fields. Use the "Demo API" buttons.
+  fields. Use the "Demo API" buttons. Outside Vite, `handleDemo` and `demoFetch` in
+  [`src/dev/demo-api.ts`](src/dev/demo-api.ts) serve the same APIs: the MHCLG export CLI tests
+  (`converters/mhclg`) and `bun run demo:mhclg` at the repo root use them as a demo LPA API.
 - **A local CORS proxy** at `/__proxy?url=…`, so the browser can check real LPA APIs that don't
   send CORS headers. It is not available on GitHub Pages. There, use the CLI and open its report.
 
@@ -219,10 +221,10 @@ src/
     reference/model.ts      Reference tab: items in the Guide's order, auto ticks, overrides, Markdown (pure)
     endpoints/openapi.ts    openapi.json → public / private / other endpoint lists (pure)
     checklist/model.ts      tick-list building blocks: schema parts, DPR minimum, tick state (pure)
-vendor/                     upstream openapi.json, without schema bodies (+ source note)
-scripts/                    generate-wrappers.ts, generate-checklist-parts.ts, update-openapi.ts, stack-check.ts
   dev/                      demo APIs, CORS proxy and Monaco asset plugins (dev/preview only)
   cli.ts
+vendor/                     upstream openapi.json, without schema bodies (+ source note)
+scripts/                    generate-wrappers.ts, generate-checklist-parts.ts, update-openapi.ts, stack-check.ts
 ```
 
 Notes:
@@ -261,8 +263,8 @@ bun workspace @dpr/schema-validator bun run test:unit
 - The example catalogue lists every installed upstream example, loads them, and the DPR example
   (reduced submission) meets the DPR minimum.
 - The endpoint grid, contract stack and issue list render real results.
-- The Endpoints tab: counts and filters from the vendored copy of `openapi.json`, and the
-  endpoint checker's manifest matches its paths.
+- The Reference tab's endpoint lists: counts and filters from the vendored copy of
+  `openapi.json`, and the endpoint checker's manifest matches its paths.
 
 ## Deployment
 
